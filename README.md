@@ -2,13 +2,13 @@
 
 *Probabilistic SKU forecasts and inventory cost on UCI Online Retail II.*
 
-[![CI](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml) [![tests](https://img.shields.io/badge/tests-24%20passed-brightgreen)](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Data](https://img.shields.io/badge/data-UCI%20Online%20Retail%20II-informational)](DATA.md)
+[![CI](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml) [![tests](https://img.shields.io/badge/tests-15%20passed%2C%209%20skipped-yellowgreen)](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Data](https://img.shields.io/badge/data-UCI%20Online%20Retail%20II-informational)](DATA.md)
 
 **English** · [Español](#resumen-en-español) · [Data](DATA.md) · [Method](METHOD.md) · [Limitations](LIMITATIONS.md) · [Decisions](DECISIONS.md)
 
 **Calibrated quantile forecasts cut total inventory cost by 23.82% in the central case, and lose to a point rule when holding costs as much as a stockout.**
 
-*UCI Online Retail II · 104 ISO weeks (2009-12-07 to 2011-11-28) · 3,186 model SKUs · 3 rolling origins · 24 tests*
+*UCI Online Retail II · 104 ISO weeks (2009-12-07 to 2011-11-28) · 3,186 model SKUs · 3 rolling origins · 24 tests (15 in CI)*
 
 ---
 
