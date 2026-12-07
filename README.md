@@ -169,6 +169,10 @@ have. Cold-start SKUs (12-25 positive weeks at the first origin, **880** SKUs) a
 separately: LightGBM median **0.558** vs SES **0.818** vs Croston **3.689**; SES is essentially
 unchanged from the warm group (**0.819**).
 
+![Figure 5. Point accuracy by demand class](outputs/figures/fig5_error_by_class.png)
+
+*Figure 5. MASE at h = 1 across demand classes (fast, medium, slow, intermittent). LightGBM median wins every class on per-SKU MASE, while Croston/SBA performs worst on intermittent SKUs. Source: `outputs/figures/fig5_error_by_class.png`.*
+
 ## 4. Calibration
 
 Intervals are produced by one shared layer: standardize residuals as
@@ -187,12 +191,8 @@ The last row is not a failure: **46.9%** of demands are exactly zero, so the CDF
 atom. If `q10` is also zero, then `P(y ≤ q10)` includes the whole atom; the meaningful lower-tail
 check is strict `<`. At h=1, coverage sits at or just below the 80% target (0.778 to 0.806); at
 longer horizons it becomes over-covered (h=2: 0.792 to 0.874; h=4: 0.798 to 0.914), because the marginal
-conformal grid widens with horizon while the zero atom does not move. Figure
-`fig3_calibration.png` plots central-interval coverage curves.
-
-![Figure 3. Interval calibration](outputs/figures/fig3_calibration.png)
-
-*Figure 3. Empirical coverage of central prediction intervals at h = 1, all origins. The diagonal is perfect calibration; most models sit above it, so the intervals are conservative rather than overconfident. Source: `outputs/figures/fig3_calibration.png`.*
+conformal grid widens with horizon while the zero atom does not move. Central-interval coverage curves
+are saved in [`outputs/figures/fig3_calibration.png`](outputs/figures/fig3_calibration.png).
 
 ## 5. Decision value
 
@@ -406,7 +406,7 @@ retail-demand-forecasting/
   LIMITATIONS.md            what the design cannot answer
   DECISIONS.md              decisions, alternatives, blockers
   ANALYSIS_LOG.md           chronological record, including the failures
-  RED_TEAM.md               robustness checks, sensitivity tests, boundary conditions
+  ROBUSTNESS.md             robustness checks, sensitivity tests, boundary conditions
   requirements.txt
   src/
     config.py               paths, filters, origins, cost assumptions
