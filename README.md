@@ -2,7 +2,7 @@
 
 *Probabilistic SKU forecasts and inventory cost on UCI Online Retail II.*
 
-[![CI](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml) [![tests](https://img.shields.io/badge/tests-15%20passed%2C%209%20skipped-yellowgreen)](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Data](https://img.shields.io/badge/data-UCI%20Online%20Retail%20II-informational)](DATA.md)
+[![CI](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/magnumjpg/retail-demand-forecasting/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11+-1E3A5F?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-64748B?style=flat-square)](LICENSE) [![Data](https://img.shields.io/badge/data-UCI%20Online%20Retail%20II-4A5568?style=flat-square)](DATA.md)
 
 **English** · [Español](#resumen-en-español) · [Data](DATA.md) · [Method](METHOD.md) · [Limitations](LIMITATIONS.md) · [Decisions](DECISIONS.md)
 
@@ -398,9 +398,9 @@ across models in all 24 origin × horizon cells (3,186 SKUs per cell); **24 test
 
 ## 10. Repository layout
 
-```
-03_online_retail_forecasting/
-  README.md                 this memo
+```text
+retail-demand-forecasting/
+  README.md                 project overview and main results
   DATA.md                   source, hashes, cleaning audit, panel schema
   METHOD.md                 models, features, conformal layer, metrics
   LIMITATIONS.md            what the design cannot answer
@@ -465,7 +465,7 @@ MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-Jaime Pérez. [GitHub](https://github.com/magnumjpg) · [LinkedIn](https://www.linkedin.com/in/jaime-p%C3%A9rez-656919237/) · [jaimeperezgms@gmail.com](mailto:jaimeperezgms@gmail.com)
+Jaime Pérez · [GitHub](https://github.com/magnumjpg) · [LinkedIn](https://www.linkedin.com/in/jaime-p%C3%A9rez-656919237/) · [jaimeperezgms@gmail.com](mailto:jaimeperezgms@gmail.com)
 
 ---
 

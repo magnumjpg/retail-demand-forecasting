@@ -20,12 +20,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config as C
 from models import MODELS, QGRID
 
-plt.rcParams.update({"figure.dpi": 130, "font.size": 9,
+plt.rcParams.update({"figure.dpi": 150, "font.size": 9,
                      "axes.grid": True, "grid.alpha": 0.25,
-                     "axes.spines.top": False, "axes.spines.right": False})
-COLORS = {"mean": "#8c8c8c", "seasonal_naive": "#c7a76c", "ses": "#1f77b4",
-          "croston_sba": "#2ca02c", "glm_poisson": "#9467bd",
-          "lgbm_tweedie": "#d62728", "lgbm_quantile": "#111111"}
+                     "grid.color": "#CBD5E1",
+                     "axes.edgecolor": "#CBD5E1",
+                     "axes.spines.top": False, "axes.spines.right": False,
+                     "figure.facecolor": "#FFFFFF", "axes.facecolor": "#FFFFFF"})
+COLORS = {"mean": "#94A3B8", "seasonal_naive": "#C9A265", "ses": "#1E3A5F",
+          "croston_sba": "#2A7B6F", "glm_poisson": "#64748B",
+          "lgbm_tweedie": "#C8553D", "lgbm_quantile": "#1E293B"}
 NICE = {"mean": "historical mean", "seasonal_naive": "seasonal naive",
         "ses": "SES", "croston_sba": "Croston/SBA", "glm_poisson": "Poisson GLM",
         "lgbm_tweedie": "LightGBM Tweedie", "lgbm_quantile": "LightGBM median"}
@@ -35,8 +38,8 @@ def fig1_intermittency(p):
     fig, ax = plt.subplots(1, 3, figsize=(11, 3.2))
     d = p.D[np.isin(p.skus, p.model_skus)]
     zs = (d == 0).mean(axis=1)
-    ax[0].hist(zs, bins=40, color="#1f77b4", alpha=0.85)
-    ax[0].axvline(np.median(zs), color="k", ls="--", lw=1)
+    ax[0].hist(zs, bins=40, color="#1E3A5F", alpha=0.88)
+    ax[0].axvline(np.median(zs), color="#C8553D", ls="--", lw=1.2)
     ax[0].set_title(f"Zero-demand share per SKU\nmedian {np.median(zs):.0%}, "
                     f"pooled {(d == 0).mean():.0%}")
     ax[0].set_xlabel("share of weeks with zero demand")
@@ -44,14 +47,14 @@ def fig1_intermittency(p):
 
     vals = np.sort(d.ravel())[::-1]
     vals = vals[vals > 0]
-    ax[1].loglog(np.arange(1, len(vals) + 1), vals, color="#d62728", lw=1)
+    ax[1].loglog(np.arange(1, len(vals) + 1), vals, color="#C8553D", lw=1.2)
     ax[1].set_title("SKU-week demand, rank-frequency")
     ax[1].set_xlabel("rank of SKU-week")
     ax[1].set_ylabel("units")
 
     share = np.cumsum(vals) / vals.sum()
     ax[2].plot(np.arange(1, len(vals) + 1) / len(vals) * 100, share * 100,
-               color="#2ca02c")
+               color="#2A7B6F", lw=1.4)
     ax[2].plot([0, 100], [0, 100], "k--", lw=0.8)
     for q in (1, 10):
         k = int(len(vals) * q / 100)
@@ -117,20 +120,20 @@ def fig2_forecasts(p, fc):
         for j, o in enumerate(origins):
             seg = s[s["origin"] == o].sort_values("horizon")
             ax.fill_between(seg["target_week"], seg["q10__lgbm_tweedie"],
-                            seg["q90__lgbm_tweedie"], color="#d62728",
+                            seg["q90__lgbm_tweedie"], color="#C8553D",
                             alpha=0.14,
                             label="LightGBM P10-P90" if j == 0 else "_nolegend_")
-            ax.plot(seg["target_week"], seg["mu__lgbm_tweedie"], color="#d62728",
+            ax.plot(seg["target_week"], seg["mu__lgbm_tweedie"], color="#C8553D",
                     lw=1.5, marker=".", ms=4,
                     label="LightGBM mean" if j == 0 else "_nolegend_")
-            ax.plot(seg["target_week"], seg["mu__ses"], color="#1f77b4",
-                    lw=1.2, ls="--", marker=".", ms=3,
+            ax.plot(seg["target_week"], seg["mu__ses"], color="#1E3A5F",
+                    lw=1.3, ls="--", marker=".", ms=3,
                     label="SES" if j == 0 else "_nolegend_")
-            ax.axvline(p.weeks[o], color="grey", lw=0.6, ls=":",
+            ax.axvline(p.weeks[o], color="#94A3B8", lw=0.6, ls=":",
                        label="forecast origin" if j == 0 else "_nolegend_")
         cls = p.meta.loc[sku, "class"]
         desc = p.meta.loc[sku, "description"]
-        ax.set_title(f"{sku} — {desc} [{cls}]", fontsize=9)
+        ax.set_title(f"{sku} - {desc} [{cls}]", fontsize=9)
         ax.set_ylabel("units / week")
     axes[0].legend(fontsize=7.5, ncol=4, loc="upper left")
     fig.suptitle("Rolling-origin forecast paths (h=1..8) vs actual demand — "
